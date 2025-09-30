@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<widgets xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Widget:etc/widget_file.xsd">
+
+    <widget id="murada_category_products_grid"
+            class="Murada\ProductListCustom\Block\CategoryProducts">
+        <label translate="true">Murada: Category Products Grid</label>
+        <description translate="true">Displays products from a selected category in a grid.</description>
+        <parameters>
+            <parameter name="category_id" xsi:type="text" required="true" visible="true">
+                <label translate="true">Category ID</label>
+            </parameter>
+            <parameter name="page_size" xsi:type="text" required="false" visible="true">
+                <label translate="true">Number of products</label>
+                <value>8</value>
+            </parameter>
+            <parameter name="columns" xsi:type="text" required="false" visible="true">
+                <label translate="true">Grid columns</label>
+                <value>4</value>
+            </parameter>
+            <parameter name="template" xsi:type="select" required="true" visible="true">
+                <label translate="true">Template</label>
+                <options>
+                    <option name="grid" value="Murada_ProductListCustom::grid.phtml" selected="true">
+                        <label translate="true">Grid (default)</label>
+                    </option>
+                </options>
+            </parameter>
+        </parameters>
+    </widget>
+</widgets>

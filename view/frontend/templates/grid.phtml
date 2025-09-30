@@ -1,0 +1,63 @@
+<?php
+/** @var \Murada\ProductListCustom\Block\CategoryProducts $block */
+$products = $block->getProducts();
+$columns = (int)($block->getData('columns') ?? 4);
+$columns = $columns > 0 ? $columns : 4;
+$colStyle = 'grid-template-columns: repeat(' . $columns . ', minmax(0, 1fr));';
+?>
+
+<div class="murada-category-grid">
+    <?php if (empty($products)): ?>
+        <p><?= $block->escapeHtml(__('No products found.')); ?></p>
+    <?php else: ?>
+        <div class="murada-grid" style="display:grid; gap:16px; <?= $colStyle ?>">
+            <?php foreach ($products as $_product): ?>
+                <div class="murada-item" style="border:1px solid #eee; padding:12px; border-radius:8px;">
+                    <a href="<?= $_product->getProductUrl() ?>"
+                       title="<?= $block->escapeHtmlAttr($_product->getName()) ?>">
+                        <img src="<?= $block->getImage($_product, 'category_page_grid')->getImageUrl(); ?>"
+                             alt="<?= $block->escapeHtmlAttr($_product->getName()) ?>"
+                             style="width:100%; height:auto; display:block; object-fit:cover;">
+                    </a>
+                    <h3 style="font-size:16px; margin:10px 0;">
+                        <a href="<?= $_product->getProductUrl() ?>">
+                            <?= $block->escapeHtml($_product->getName()) ?>
+                        </a>
+                    </h3>
+
+                    <div class="price-box" style="margin-bottom:8px;">
+                        <?= $block->getProductPrice($_product); ?>
+                    </div>
+
+                    <?php if ($_product->isSaleable()): ?>
+                        <?php $postParams = $block->getAddToCartPostParams($_product); ?>
+                        <?php if (is_array($postParams) && isset($postParams['data']['product'])): ?>
+                            <form data-role="tocart-form"
+                                  action="<?= $block->escapeUrl($postParams['action']); ?>"
+                                  method="post">
+                                <input type="hidden" name="product"
+                                       value="<?= (int)$postParams['data']['product']; ?>" />
+                                <input type="hidden" name="form_key"
+                                       value="<?= $block->getFormKey(); ?>" />
+                                <?php foreach ($postParams['data'] as $k => $v): if ($k === 'product') continue; ?>
+                                    <input type="hidden"
+                                           name="<?= $block->escapeHtmlAttr($k); ?>"
+                                           value="<?= $block->escapeHtmlAttr($v); ?>" />
+                                <?php endforeach; ?>
+                                <button type="submit"
+                                        title="<?= $block->escapeHtmlAttr(__('Add to Cart')); ?>"
+                                        class="action tocart primary">
+                                    <span><?= $block->escapeHtml(__('Add to Cart')); ?></span>
+                                </button>
+                            </form>
+                        <?php endif; ?>
+                    <?php else: ?>
+                        <div class="stock unavailable">
+                            <?= $block->escapeHtml(__('Out of stock')); ?>
+                        </div>
+                    <?php endif; ?>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
+</div>
