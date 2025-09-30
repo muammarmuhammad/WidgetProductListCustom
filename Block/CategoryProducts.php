@@ -51,9 +51,7 @@ class CategoryProducts extends AbstractProduct implements BlockInterface
             return [];
         }
 
-        // Debugging example (instead of echo/exit)
-        $this->logger->info('Category loaded', $category->getData());
-
+        
         $collection = $this->productCollectionFactory->create();
         $collection->addAttributeToSelect(['name', 'price', 'small_image', 'thumbnail', 'url_key'])
             ->addCategoryFilter($category)
